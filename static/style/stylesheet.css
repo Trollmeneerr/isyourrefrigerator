@@ -86,7 +86,8 @@ section > h2 { margin-bottom: 24px; }
 /* Header: the mark stands on the same bottom line as the name */
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 63px; padding: 0 var(--gutter); border-bottom: 1px solid var(--raised); background: var(--surface); }
 .logo { font: 700 28px/1 var(--display); color: var(--text); text-decoration: none; white-space: nowrap; }
-.logo img { display: inline-block; width: 36px; height: 36px; margin-right: 12px; vertical-align: baseline; }
+/* The visible logo is as high as the capital letters: from the baseline to the top of the caps (0.825em in Spartan) */
+.logo img { display: inline-block; width: 0.89em; height: 0.89em; margin-right: 0.4em; vertical-align: -0.03em; }
 .logo span { color: var(--blue); }
 .header-buttons { display: flex; flex: none; gap: 12px; }
 
@@ -299,7 +300,6 @@ label.field { display: block; margin-bottom: 8px; color: var(--text); font-weigh
   :root { --gutter: 4vw; }
   .wide-only { display: none; }
   .site-header .logo { font-size: clamp(22px, 2.8vw, 28px); }
-  .site-header .logo img { width: 1.3em; height: 1.3em; margin-right: 0.4em; }
   .grid:not(.crew) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid { gap: 16px; }
   .card { padding: 22px; }
@@ -324,7 +324,6 @@ label.field { display: block; margin-bottom: 8px; color: var(--text); font-weigh
 @media (max-width: 767px) {
   .intro, .hosting-main, .hosting-sub, .server-page { grid-template-columns: minmax(0, 1fr); }
   :root { --gutter: 4vw; }
-  .site-header .logo img { width: 1.3em; height: 1.3em; margin-right: 0.4em; }
   .grid { gap: 16px; }
   .card { padding: 20px 18px; }
   .hosting-main, .prose .card { padding: 24px 20px; }
