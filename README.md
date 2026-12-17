@@ -14,8 +14,11 @@ Your Freezers. Your Rules. The website for my self-hosted game servers: <https:/
 ## What changed in `refresh`
 
 - New dark colours, based on the Pelican panel, on the familiar layout
+- A Dashboard page links every tool and page, each with its own icon. The Dashboard button sits in the header of every page
+- Online servers are listed first, each with who hosts it. Long lists open in steps of six
+- Layouts for phones, tablets, laptops and wide screens (breakpoints: 768 and 1100 px)
 - Server names, ports and status come from the server instead of being written in the pages
-- The homepage loads about 117 kB instead of 5 MB: the GIF is now a short video that loads when you play it
+- The GIF is now a video of 316 kB instead of 3.6 MB. It starts after the page has loaded, and a click on it pauses it
 - Fonts are hosted here instead of by Google, and cut down to what the site uses
 - Pages no longer jump while loading
 - One stylesheet and one shared script replace the separate header, footer and layout files
@@ -31,7 +34,7 @@ index.html            Homepage
 privacy.html          Privacy and hosting
 minecraft/            Minecraft page and map script
 zomboid/              Zomboid page, checklists and their script
-static/site.js        Copy buttons, server status, "View All Freezers"
+static/site.js        Copy buttons, server status, the server list
 static/style/         Shared stylesheet
 static/font/          Fonts: a small core file, and an extended file for other characters
 static/images/        Logos, avatars and the panel recording
@@ -42,7 +45,7 @@ static/images/        Logos, avatars and the panel recording
 | Class | Use |
 |---|---|
 | `btn-blue` | The main action |
-| `btn-gray` | Other actions |
+| `btn-dark` | Other actions, in a darker shade of the same blue |
 | `btn-outline` | Links to other places |
 
 ## License

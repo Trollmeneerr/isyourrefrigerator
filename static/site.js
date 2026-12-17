@@ -37,18 +37,44 @@ document.addEventListener('click', event => {
   if (button) copyFrom(button);
 });
 
-document.getElementById('playRecording')?.addEventListener('click', event => {
-  const video = document.getElementById('recording');
-  event.currentTarget.hidden = true;
-  video.controls = true;
-  video.play();
-});
+const recording = document.getElementById('recording');
+if (recording) {
+  const button = document.getElementById('playRecording');
+  const play = () => recording.play().catch(() => {}); // refused in battery saving mode: the play symbol stays
+  const showState = () => { button.setAttribute('aria-label', button.getAttribute('aria-label').replace(/^\w+/, recording.paused ? 'Play' : 'Pause')); };
+  recording.addEventListener('play', showState);
+  recording.addEventListener('pause', showState);
+  button.addEventListener('click', () => { if (recording.paused) play(); else recording.pause(); });
+  // Starts after the page itself has loaded, and not for visitors who asked for less motion
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (document.readyState === 'complete') play();
+    else addEventListener('load', play, { once: true });
+  }
+}
 
-document.getElementById('btn-view-freezers')?.addEventListener('click', event => {
-  const open = document.getElementById('freezers').classList.toggle('show-all');
-  event.currentTarget.setAttribute('aria-expanded', open);
-  event.currentTarget.querySelector('span').textContent = open ? 'Show Fewer' : 'View All Freezers';
-});
+for (const link of document.querySelectorAll('.dashboard-button')) if (link.href === location.origin + location.pathname) link.setAttribute('aria-current', 'page');
+
+const moreButton = document.getElementById('btn-view-freezers');
+if (moreButton) {
+  const BATCH = 6; // long lists open in steps instead of all at once
+  const all = [...document.querySelectorAll('#freezer-list > .server')];
+  const extra = all.filter(card => card.classList.contains('more'));
+  const closed = () => extra.filter(card => card.classList.contains('more'));
+  const update = () => { moreButton.textContent = closed().length ? 'Show more freezers' : 'Show fewer freezers'; };
+  moreButton.addEventListener('click', () => {
+    const next = closed().slice(0, BATCH);
+    if (next.length) {
+      next.forEach(card => card.classList.remove('more'));
+      const title = next[0].querySelector('h3');
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true }); // keyboard users continue at the first new card
+    } else {
+      extra.forEach(card => card.classList.add('more'));
+      document.getElementById('freezers').scrollIntoView();
+    }
+    update();
+  });
+}
 
 const STATUS_TEXT = { online: 'Online', offline: 'Offline', unknown: 'Checking' };
 const cards = [...document.querySelectorAll('[data-server]')];

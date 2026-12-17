@@ -2,15 +2,9 @@
 <html lang="en">
 <head>
 {{head}}
-<title>IsYourRefrigerator.online | Game servers</title>
-<meta name="description" content="Self-hosted Minecraft, Project Zomboid, Valheim, The Forest, Assetto Corsa and Phasmophobia servers.">
+<title>Self-Hosted Game Servers | IsYourRefrigerator.online</title>
+<meta name="description" content="Free game servers for friends: Minecraft, Project Zomboid, Valheim, The Forest, Assetto Corsa and Phasmophobia, with live status and addresses.">
 <link rel="canonical" href="https://isyourrefrigerator.online/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://isyourrefrigerator.online/">
-<meta property="og:title" content="IsYourRefrigerator.online">
-<meta property="og:description" content="Self-hosted Minecraft, Project Zomboid, Valheim, The Forest, Assetto Corsa and Phasmophobia servers.">
-<meta property="og:image" content="https://isyourrefrigerator.online/static/images/IsYourRefrigerator.online.png">
-<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 {{header}}
@@ -20,28 +14,18 @@
 <h1>Your Freezers.<br>Your Rules.</h1>
 <p class="lead">My own little corner on the internet for hosting dedicated game servers.</p>
 <div class="terminal prompt-window" aria-hidden="true">{{terminal-bar:Fridge Proxy // Bash}}<p class="terminal-body prompt"><span>Fridge@IsYourRefrigerator:~$</span> sudo ./YourFreezers.sh</p></div>
-<div class="btn-row"><a class="btn btn-blue" href="#freezers">{{icon:game}}Game Freezers</a><a class="btn btn-gray" href="#community">Meet the Crew</a><a class="btn btn-outline" href="#hosting">{{icon:lightning}}Hosting</a></div>
+<div class="btn-row"><a class="btn btn-blue" href="#freezers">Game Freezers</a><a class="btn btn-dark" href="#community">Meet the Crew</a><a class="btn btn-outline" href="#hosting">Hosting</a></div>
 </div>
 <div class="terminal">{{terminal-bar:Fridge Proxy // Freezer Management Panel}}
-<div class="recording"><video id="recording" muted playsinline preload="none" width="1280" height="652" poster="/static/images/panel.webp" src="/static/images/panel.mp4" aria-label="Recording of the server panel"></video><button type="button" class="btn btn-gray btn-small" id="playRecording">Play recording</button></div>
-<div class="terminal-footer"><a class="btn btn-outline" href="https://panel.isyourrefrigerator.online/">{{icon:freezer}}<span>panel.isyourrefrigerator.online</span>{{icon:open-link}}</a></div>
+<div class="recording"><button type="button" id="playRecording" aria-label="Play recording without sound: starting a Minecraft server in the server panel"><video id="recording" muted loop playsinline preload="none" width="1280" height="652" poster="/static/images/panel.webp" src="/static/images/panel.mp4"></video></button><a class="btn btn-dark btn-small" href="https://demo.pelican.dev/">View Demo{{icon:open-link}}</a></div>
 </div>
-</section>
-
-<section id="principles">
-<h2>My principles</h2>
-<div class="grid">
-<article class="card"><h3>No cost, always free</h3><p>No paywalls, no monthly subscriptions, and no surprise invoices. Free hosting for my friends, experiments, side projects, and fun little web tools. You can even request a free custom egg for your server if it doesn't require much time to set up and if I have time.</p></article>
-<article class="card"><h3>Fair share hosting</h3><p>If outsourcing dedicated freezer resources, just keep it fair. At least pay for the service and the electricity so I can keep my refrigerator running for everyone. It won't be much per month but it will keep the freezer cold.</p></article>
-<article class="card"><h3>Hosted with love</h3><p>I do this for the love of the game and for the convenience. I don't sell or profile any personal information about you, your friends, your projects, or your servers.</p></article>
-</div>
+{{dashboard-button}}
 </section>
 
 <section id="freezers">
-<div class="title-row stack"><h2>Game Freezers</h2><button type="button" class="btn btn-gray" id="btn-view-freezers" aria-expanded="false">{{icon:game}}<span>View All Freezers</span></button></div>
-<div class="grid">
+<h2>Game Freezers</h2>
 {{servers}}
-</div>
+<div class="card request"><div><h3>Request a Freezer</h3><p>Want a specific game or modpack running in the freezer? Contact me to request a dedicated instance.</p></div><a class="btn btn-outline" href="#hosting">See Hosting Options</a></div>
 </section>
 
 <section id="community">
@@ -58,7 +42,7 @@
 <div class="card hosting-main">
 <div class="hosting-info">
 <div><h3>Manage your own server</h3><p>Every server comes with its own Pelican panel, so you can change things without needing to contact me every time.</p></div>
-<div class="btn-row"><a class="btn btn-blue" href="https://pelican.dev/">{{icon:pic}}View Panel Examples</a><a class="btn btn-gray" href="https://panel.isyourrefrigerator.online/">{{icon:open-link}}Open Pelican Panel</a></div>
+<div class="btn-row"><a class="btn btn-blue" href="https://demo.pelican.dev/">View Demo Panel{{icon:open-link}}</a><a class="btn btn-dark" href="https://panel.isyourrefrigerator.online/">Open Pelican Panel{{icon:open-link}}</a></div>
 </div>
 <div class="panel inset"><p>Starter Tier, for friends</p><p class="tier-price">Free</p>
 <ul class="features"><li>{{icon:cpu-core}}2 threads CPU</li><li>{{icon:ram-layers}}4 GB RAM</li><li>{{icon:panel-backups}}Pelican panel and backups</li></ul>
@@ -66,7 +50,7 @@
 </div>
 <div class="hosting-sub">
 <div class="card"><span class="badge">{{icon:user-plus}}</span><div><h3>Referral?</h3><p>Please mention who referred you in your message.</p></div></div>
-<div class="card" id="contact"><span class="badge">{{icon:discord}}</span><strong>Trollmeneerr</strong><button type="button" class="btn btn-blue btn-small copy" id="btn-copy-discord" data-copy="Trollmeneerr" aria-label="Copy Discord name Trollmeneerr">{{copy-icons}}Copy</button></div>
+<div class="card" id="contact"><span class="badge">{{icon:discord}}</span><strong>Trollmeneerr</strong><button type="button" class="btn btn-blue btn-small copy" id="btn-copy-discord" data-copy="Trollmeneerr" aria-label="Copy Discord name Trollmeneerr">Copy{{copy-icons}}</button></div>
 </div>
 </section>
 </main>

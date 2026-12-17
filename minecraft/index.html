@@ -2,11 +2,9 @@
 <html lang="en">
 <head>
 {{head}}
-<title>Minecraft server and live map | IsYourRefrigerator.online</title>
-<meta name="description" content="Minecraft survival server at {{address:minecraft}}, with a live world map.">
+<title>Minecraft Server and Live Map | IsYourRefrigerator.online</title>
+<meta name="description" content="Modded Fabric Minecraft server at {{address:minecraft}}. See the live world map, server status and modpack downloads.">
 <link rel="canonical" href="https://isyourrefrigerator.online/minecraft/">
-<meta property="og:title" content="Minecraft server and live map">
-<meta property="og:image" content="https://isyourrefrigerator.online/static/images/IsYourRefrigerator.online.png">
 <script src="/minecraft/static/script.js" defer></script>
 </head>
 <body>
@@ -17,12 +15,12 @@
 {{server:minecraft}}
 <div class="panel inset"><h3>Freezer Resources</h3>
 <ul class="features"><li>{{icon:ram-layers}}Client modpack with FPS mods and shaders</li><li>{{icon:cube}}Distant Horizons for a longer view</li></ul>
-<a class="btn btn-blue" href="https://drive.google.com/file/d/1Up3wkUSuwNsn8KL1uQ5JuSVQEHcBtH3V/view?usp=sharing">{{icon:download}}Client Modpack</a>
-<a class="btn btn-gray" href="https://drive.google.com/file/d/1F3ifgK5EUGZTvfOgDT3r9CXGLf_z_iNa/view?usp=sharing">{{icon:download}}Distant Horizons</a>
+<a class="btn btn-blue" href="https://drive.google.com/file/d/1Up3wkUSuwNsn8KL1uQ5JuSVQEHcBtH3V/view?usp=sharing">Client Modpack{{icon:open-link}}</a>
+<a class="btn btn-dark" href="https://drive.google.com/file/d/1F3ifgK5EUGZTvfOgDT3r9CXGLf_z_iNa/view?usp=sharing">Distant Horizons{{icon:open-link}}</a>
 </div>
 </section>
 <section class="card">
-<div class="title-row stack"><div class="with-badge"><span class="badge">{{icon:map}}</span><h2>Live World Map</h2></div><a class="btn btn-blue" href="/minecraft/map/" target="_blank" rel="noopener">{{icon:fullscreen}}Open Fullscreen</a></div>
+<div class="title-row stack"><div class="with-badge"><span class="badge">{{icon:map}}</span><h2>Live World Map</h2></div><a class="btn btn-blue" href="/minecraft/map/" target="_blank" rel="noopener">Open Fullscreen{{icon:open-link}}</a></div>
 <div class="map inset" id="map" data-status="{{status:minecraft}}"><p>The map opens when the server is online.</p></div>
 </section>
 </main>
