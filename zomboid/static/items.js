@@ -18,7 +18,6 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 window.ZOMBOID_LISTS = {
     books: {
         title: 'Skill books',
-        note: 'All 120 Build 42 skill books, five volumes per skill.',
         // Books are grouped by skill so 120 checkboxes stay easy to scan.
         groups: BOOK_SKILLS.map(skill => ({
             name: skill,
@@ -28,7 +27,6 @@ window.ZOMBOID_LISTS = {
 
     vhs: {
         title: 'VHS tapes',
-        note: 'Home and retail tapes.',
         // Paste one tape name per line between the backticks.
         items: lines(`
         `)
@@ -36,7 +34,6 @@ window.ZOMBOID_LISTS = {
 
     magazines: {
         title: 'Skill magazines',
-        note: 'Recipe magazines that unlock crafting recipes.',
         // Paste one magazine name per line between the backticks.
         items: lines(`
         `)
