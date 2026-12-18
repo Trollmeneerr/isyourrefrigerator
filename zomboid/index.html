@@ -1,38 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-{{head}}
-<title>Project Zomboid Server and Checklists | IsYourRefrigerator.online</title>
-<meta name="description" content="Modded Project Zomboid Build 42 server at {{address:zomboid}}, with the mod list and shared checklists for skill books.">
-<link rel="canonical" href="https://isyourrefrigerator.online/zomboid/">
-<link rel="stylesheet" href="/zomboid/static/stylesheet.css">
-<script src="/zomboid/static/items.js" defer></script>
-<script src="/zomboid/static/script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Zomboid Dedicated Server &amp; Checklists | IsYourRefrigerator.online</title>
+    <meta name="description"
+        content="Dedicated Project Zomboid Build 42 modded survival PvE server on IsYourRefrigerator.online. Direct connect via play.isyourrefrigerator.online:16261 or direct IP 158.101.195.224:16261.">
+    <meta name="keywords"
+        content="Project Zomboid dedicated server, Project Zomboid Build 42, IsYourRefrigerator Zomboid, play.isyourrefrigerator.online, 158.101.195.224">
+    <meta name="author" content="The Refrigerator">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://isyourrefrigerator.online/zomboid/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://isyourrefrigerator.online/zomboid/">
+    <meta property="og:title" content="Project Zomboid Dedicated Server &amp; Checklists | IsYourRefrigerator.online">
+    <meta property="og:description"
+        content="Dedicated Project Zomboid Build 42 modded survival PvE server and live sync checklists.">
+    <meta property="og:image" content="https://isyourrefrigerator.online/static/images/IsYourRefrigerator.online.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../static/images/isyourrefrigerator.online_logo_small.png">
+    <link rel="apple-touch-icon" href="../static/images/isyourrefrigerator.online_logo_small.png">
+
+    <!-- Preconnect & Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../static/style/stylesheet.css">
+    <link rel="stylesheet" href="static/stylesheet.css">
+
+    <!-- Layout, Checklists Data & Zomboid Specific Scripts -->
+    <script src="../static/layout.js" defer></script>
+    <script src="static/items.js" defer></script>
+    <script src="static/script.js" defer></script>
 </head>
+
 <body>
-{{header:back}}
-<main id="app" data-state="locked">
-<script>try { if (sessionStorage.getItem('zomboid-token')) document.getElementById('app').dataset.state = 'connecting'; } catch {}</script>
-<div><h1>Project Zomboid</h1><p class="lead">Subzero zombie apocalypse with curated QoL mods, tuned loot respawn rates, and co-op multiplayer. Don't forget your can opener.</p></div>
-<section class="card server-page">
-{{server:zomboid}}
-<div class="panel inset"><h3>Freezer Resources</h3>
-<ul class="features"><li>{{icon:blocks}}Steam Workshop mods</li><li>{{icon:game}}Installed when you connect</li></ul>
-<button type="button" class="btn btn-blue copy" id="copyMods">{{copy-icons}}Workshop List</button>
-</div>
-</section>
-<section class="lists">
-<div class="title-row"><h2>Checklists</h2><p class="status" id="sync" role="status"></p></div>
-<form class="card gate" id="gateForm">
-<label class="field" for="gateInput">Password</label>
-<input type="password" id="gateInput" autocomplete="current-password" maxlength="200" required aria-describedby="gateMsg">
-<p class="form-message" id="gateMsg" role="alert"></p>
-<button class="btn btn-blue" id="gateBtn">Unlock Checklists</button>
-<p class="form-note">This tab stays unlocked until you close it. <a href="https://isyourrefrigerator.online/privacy.html">Privacy</a></p>
-</form>
-<div id="lists"></div>
-</section>
-</main>
-{{footer}}
+
+    <!-- Site Header (Pre-rendered for zero CLS) -->
+    <header id="header" class="site-header">
+        <div class="header-section">
+            <a href="../" class="brand-link" aria-label="IsYourRefrigerator.online Home">
+                <img class="brand-pic" src="../static/images/isyourrefrigerator.online_logo_small.png"
+                    alt="IsYourRefrigerator Logo" width="44" height="44" decoding="async">
+                <h1 class="brand-logo">
+                    IsYourRefrigerator<span class="text-ice-blue">.online</span>
+                </h1>
+            </a>
+        </div>
+        <div class="header-section" style="gap: 12px;">
+            <a href="../" id="btn-header-back" class="btn btn-gray btn-header-back" title="Back to Main Site">
+                <span class="icon" data-icon="arrow-left"></span>
+                <span>Back to Main Site</span>
+            </a>
+            <a href="https://panel.isyourrefrigerator.online" target="_blank" rel="noopener noreferrer"
+                id="btn-freezer-panel" class="btn btn-blue transition-fast" title="Open Pelican Freezer Management Panel">
+                <span class="icon" data-icon="freezer"></span>
+                <span>Freezer Panel</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Password gate -->
+    <div class="zb-gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+        <div class="zb-gate-card-wrapper">
+            <form class="zb-gate-card" id="gateForm" autocomplete="off">
+                <div class="zb-gate-badge">
+                    <span class="indicator-dot" aria-hidden="true"></span>
+                    <span>Restricted Access</span>
+                </div>
+
+                <h2 id="gate-title">Project Zomboid Gate</h2>
+                <p>Enter the password to access dedicated server credentials and live sync survival checklists.</p>
+
+                <div class="zb-gate-input-wrap">
+                    <span class="input-icon icon" data-icon="lock" aria-hidden="true"></span>
+                    <input type="password" id="gateInput" placeholder="Enter gate password..." aria-label="Gate password"
+                        required autofocus>
+                </div>
+
+                <button type="submit" class="btn btn-blue" id="gateBtn">
+                    <span>Unlock Checklists</span>
+                    <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
+                </button>
+                <p class="zb-gate-msg" id="gateMsg" role="alert" hidden></p>
+
+                <div class="zb-gate-actions">
+                    <a href="../" class="btn-gate-back">
+                        <span class="icon" data-icon="arrow-left" aria-hidden="true"></span>
+                        <span>Back to Main Site</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Checklist Application -->
+    <main id="app" class="main-content" hidden>
+        <div class="wrap">
+            <section class="zb-intro overview-section" aria-labelledby="zb-title">
+                <h4 class="section-header-text">02 // DEDICATED FREEZER</h4>
+                <h1 id="zb-title" class="section-header-title">Project Zomboid</h1>
+                <p class="section-text">Tick off what you've found. Everyone on this page sees changes instantly.</p>
+            </section>
+
+            <section class="zb-server" id="serverBox" aria-label="Server information"></section>
+
+            <div class="zb-sync" aria-live="polite">
+                <span class="indicator-dot" id="syncDot" aria-hidden="true"></span>
+                <span id="syncText">Connecting...</span>
+            </div>
+
+            <div id="lists"></div>
+        </div>
+    </main>
+
+    <!-- Site Footer (Pre-rendered for zero CLS) -->
+    <footer id="footer" class="site-footer">
+        <section class="footer-header">
+            <div class="footer-logo-slogan">
+                <a href="../" class="brand-link" aria-label="IsYourRefrigerator.online Home">
+                    <h1 class="brand-logo">
+                        IsYourRefrigerator<span class="text-ice-blue">.online</span>
+                    </h1>
+                </a>
+                <p class="text-gray">Your Freezers. Your Rules</p>
+            </div>
+            <a href="../privacy.html" id="link-privacy" class="footer-privacy-link">
+                <span class="icon" data-icon="shield"></span>
+                <span>Privacy &amp; Hosting</span>
+            </a>
+        </section>
+        <span class="underline"></span>
+        <section id="copyright" class="footer-copyright">
+            <p class="text-gray">&copy; <span class="current-year">2026</span> IsYourRefrigerator.online &mdash; Hosted with love &amp; electricity.</p>
+            <p class="text-gray">status <span id="status" class="status-indicator" role="status" aria-live="polite"></span></p>
+        </section>
+    </footer>
+
 </body>
+
 </html>

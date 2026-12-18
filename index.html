@@ -1,59 +1,363 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-{{head}}
-<title>Self-Hosted Game Servers | IsYourRefrigerator.online</title>
-<meta name="description" content="Free game servers for friends: Minecraft, Project Zomboid, Valheim, The Forest, Assetto Corsa and Phasmophobia, with live status and addresses.">
-<link rel="canonical" href="https://isyourrefrigerator.online/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IsYourRefrigerator.online</title>
+    <meta name="description"
+        content="Personal homelab and dedicated game freezers. Hosting Minecraft, Project Zomboid, Valheim, and Pelican Panel access with dedicated resources and zero logs.">
+    <meta name="keywords"
+        content="game servers, dedicated hosting, homelab, Pelican panel, Minecraft, Project Zomboid, Valheim, IsYourRefrigerator">
+    <meta name="author" content="The Refrigerator">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://isyourrefrigerator.online/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://isyourrefrigerator.online/">
+    <meta property="og:title" content="IsYourRefrigerator.online | Dedicated Game Freezers &amp; Hosting">
+    <meta property="og:description"
+        content="Personal homelab and dedicated game freezers. Hosting Minecraft, Project Zomboid, Valheim, and Pelican Panel access.">
+    <meta property="og:image" content="https://isyourrefrigerator.online/static/images/IsYourRefrigerator.online.png">
+    <meta property="og:site_name" content="IsYourRefrigerator.online">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://isyourrefrigerator.online/">
+    <meta name="twitter:title" content="IsYourRefrigerator.online | Dedicated Game Freezers">
+    <meta name="twitter:description"
+        content="Personal homelab and dedicated game freezers. Hosting Minecraft, Project Zomboid, Valheim, and Pelican Panel access.">
+    <meta name="twitter:image" content="https://isyourrefrigerator.online/static/images/IsYourRefrigerator.online.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="static/images/isyourrefrigerator.online_logo_small.png">
+    <link rel="apple-touch-icon" href="static/images/isyourrefrigerator.online_logo_small.png">
+
+    <!-- Preconnect & Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+
+    <!-- Active Site Stylesheet -->
+    <link rel="stylesheet" href="static/style/stylesheet.css">
+
+    <!-- Scripts -->
+    <script src="static/layout.js" defer></script>
+    <script src="static/script.js" defer></script>
 </head>
+
 <body>
-{{header}}
-<main>
-<section class="intro">
-<div>
-<h1>Your Freezers.<br>Your Rules.</h1>
-<p class="lead">My own little corner on the internet for hosting dedicated game servers.</p>
-<div class="terminal prompt-window" aria-hidden="true">{{terminal-bar:Fridge Proxy // Bash}}<p class="terminal-body prompt"><span>Fridge@IsYourRefrigerator:~$</span> sudo ./YourFreezers.sh</p></div>
-<div class="btn-row"><a class="btn btn-blue" href="#freezers">Game Freezers</a><a class="btn btn-dark" href="#community">Meet the Crew</a><a class="btn btn-outline" href="#hosting">Hosting</a></div>
-</div>
-<div class="terminal">{{terminal-bar:Fridge Proxy // Freezer Management Panel}}
-<div class="recording"><button type="button" id="playRecording" aria-label="Play recording without sound: starting a Minecraft server in the server panel"><video id="recording" muted loop playsinline preload="none" width="1280" height="652" poster="/static/images/panel.webp" src="/static/images/panel.mp4"></video></button><a class="btn btn-dark btn-small" href="https://demo.pelican.dev/">View Demo{{icon:open-link}}</a></div>
-</div>
-{{dashboard-button}}
-</section>
+    <!-- Site Header (Pre-rendered for zero CLS) -->
+    <header id="header" class="site-header">
+        <div class="header-section">
+            <a href="/" class="brand-link" aria-label="IsYourRefrigerator.online Home">
+                <img class="brand-pic" src="static/images/isyourrefrigerator.online_logo_small.png"
+                    alt="IsYourRefrigerator Logo" width="44" height="44" decoding="async">
+                <h1 class="brand-logo">
+                    IsYourRefrigerator<span class="text-ice-blue">.online</span>
+                </h1>
+            </a>
+        </div>
+        <div class="header-section" style="gap: 12px;">
+            <a href="/" id="btn-header-back" class="btn btn-gray btn-header-back" title="Back to Main Site"
+                style="display: none;">
+                <span class="icon" data-icon="arrow-left"></span>
+                <span>Back to Main Site</span>
+            </a>
+            <a href="https://panel.isyourrefrigerator.online" target="_blank" rel="noopener noreferrer"
+                id="btn-freezer-panel" class="btn btn-blue transition-fast" title="Open Pelican Freezer Management Panel">
+                <span class="icon" data-icon="freezer"></span>
+                <span>Freezer Panel</span>
+            </a>
+        </div>
+    </header>
 
-<section id="freezers">
-<h2>Game Freezers</h2>
-{{servers}}
-<div class="card request"><div><h3>Request a Freezer</h3><p>Want a specific game or modpack running in the freezer? Contact me to request a dedicated instance.</p></div><a class="btn btn-outline" href="#hosting">See Hosting Options</a></div>
-</section>
+    <main id="main-content" class="main-content">
+        <!-- 00 // INTRO -->
+        <section id="intro" class="intro-section" aria-labelledby="intro-header">
+            <div class="intro-content">
+                <div class="intro-text-section">
+                    <h1 id="intro-header" class="intro-header">
+                        Your <span class="blue-gradient">Freezers</span><br>
+                        Your <span class="blue-gradient">Rules.</span>
+                    </h1>
+                    <p class="intro-text">
+                        My own little corner on the internet for hosting dedicated game servers, it is only
+                        appropriate to call them freezers.<br>
+                        Hosting my own Website and Game Freezers.
+                    </p>
+                    <div id="terminal" class="terminal" aria-label="Simulated Server Terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-title">
+                                <span class="terminal-title-icon" data-icon="terminal" aria-hidden="true"></span>
+                                <p>Fridge Proxy // Bash</p>
+                            </div>
+                            <div class="terminal-buttons">
+                                <span class="terminal-btn" title="Minimize" aria-label="Minimize terminal"
+                                    data-icon="min"></span>
+                                <span class="terminal-btn" title="Maximize" aria-label="Maximize terminal"
+                                    data-icon="expand"></span>
+                                <span class="terminal-btn" title="Close" aria-label="Close terminal"
+                                    data-icon="close"></span>
+                            </div>
+                        </div>
+                        <div class="terminal-body">
+                            <p class="terminal-text">
+                                <span class="terminal-user">Fridge@IsYourRefrigerator:~$</span>
+                                sudo ./YourFreezers.sh<span class="terminal-cursor" aria-hidden="true"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
 
-<section id="community">
-<h2>The Chill Crew</h2>
-<div class="grid crew">
-<div class="card"><img src="/static/images/pfp-fridge.webp" alt="" width="192" height="192" loading="lazy"><h3>The Refrigerator (Me)</h3><p>Cryogenic Evaporator Officer</p></div>
-<div class="card"><img src="/static/images/pfp-bata.webp" alt="" width="192" height="192" loading="lazy"><h3>BataTheBear</h3><p>Cold Thermal Officer</p></div>
-<div class="card"><img src="/static/images/pfp-dingus.webp" alt="" width="192" height="192" loading="lazy"><h3>Dingus</h3><p>Chilled Security Officer</p></div>
-</div>
-</section>
+                <div class="intro-disclaimers">
+                    <p class="label transition-fast">Pelican Panel</p>
+                    <p class="label transition-fast">Zero Logs</p>
+                    <p class="label transition-fast">Docker Container</p>
+                </div>
 
-<section id="hosting">
-<h2>Hosting</h2>
-<div class="card hosting-main">
-<div class="hosting-info">
-<div><h3>Manage your own server</h3><p>Every server comes with its own Pelican panel, so you can change things without needing to contact me every time.</p></div>
-<div class="btn-row"><a class="btn btn-blue" href="https://demo.pelican.dev/">View Demo Panel{{icon:open-link}}</a><a class="btn btn-dark" href="https://panel.isyourrefrigerator.online/">Open Pelican Panel{{icon:open-link}}</a></div>
-</div>
-<div class="panel inset"><p>Starter Tier, for friends</p><p class="tier-price">Free</p>
-<ul class="features"><li>{{icon:cpu-core}}2 threads CPU</li><li>{{icon:ram-layers}}4 GB RAM</li><li>{{icon:panel-backups}}Pelican panel and backups</li></ul>
-<a class="btn btn-blue" href="#contact">Choose 4 GB</a></div>
-</div>
-<div class="hosting-sub">
-<div class="card"><span class="badge">{{icon:user-plus}}</span><div><h3>Referral?</h3><p>Please mention who referred you in your message.</p></div></div>
-<div class="card" id="contact"><span class="badge">{{icon:discord}}</span><strong>Trollmeneerr</strong><button type="button" class="btn btn-blue btn-small copy" id="btn-copy-discord" data-copy="Trollmeneerr" aria-label="Copy Discord name Trollmeneerr">Copy{{copy-icons}}</button></div>
-</div>
-</section>
-</main>
-{{footer}}
+                <div class="intro-buttons">
+                    <a href="#freezers" id="btn-browse-freezers" class="btn btn-blue">
+                        <span class="icon" data-icon="game" aria-hidden="true"></span>
+                        <span>Game Freezers</span>
+                    </a>
+                    <a href="#community" id="btn-explore-community" class="btn btn-gray">Meet the Crew</a>
+                    <a href="#hosting" id="btn-freezer-hosting" class="btn btn-transparent">
+                        <span class="icon" data-icon="lightning" aria-hidden="true"></span>
+                        <span>Hosting</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="intro-media terminal" aria-label="Freezer Management Console Preview">
+                <div class="terminal-header">
+                    <div class="terminal-title">
+                        <span class="terminal-title-icon" data-icon="terminal" aria-hidden="true"></span>
+                        <p>Fridge Proxy // Freezer Management Panel</p>
+                    </div>
+                    <div class="terminal-buttons">
+                        <span class="terminal-btn" title="Minimize" aria-label="Minimize preview" data-icon="min"></span>
+                        <span class="terminal-btn" title="Maximize" aria-label="Maximize preview" data-icon="expand"></span>
+                        <span class="terminal-btn" title="Close" aria-label="Close preview" data-icon="close"></span>
+                    </div>
+                </div>
+                <img src="static/images/freezerconsoled.gif" alt="Freezer Management Panel Demonstration"
+                    class="intro-image" width="2560" height="1305" fetchpriority="high" decoding="async">
+                <div class="terminal-footer">
+                    <a href="https://panel.isyourrefrigerator.online" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-transparent" title="Open Pelican Panel in new tab">
+                        <span class="icon" data-icon="freezer" aria-hidden="true"></span>
+                        <span>panel.isyourrefrigerator.online</span>
+                        <span class="icon" data-icon="open-link" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 // PRINCIPLES -->
+        <section id="principles" class="overview-section principles-section" aria-labelledby="principles-title">
+            <h4 class="section-header-text">01 // MY PRINCIPLES</h4>
+            <h2 id="principles-title" class="section-header-title">Overview</h2>
+            <p class="section-text">
+                How I keep IsYourRefrigerator online for you &amp; me, why I run the freezers for free,
+                and of course why IsYourRefrigerator is online.
+            </p>
+            <div class="principles-boxes boxes">
+                <article class="principles-box box" id="principle-1">
+                    <h4 class="principles-header-text">PRINCIPLE #1</h4>
+                    <h3 class="principles-header-title">No Cost, Always Free</h3>
+                    <p class="principles-text">
+                        No paywalls, no monthly subscriptions, and no surprise invoices. Free
+                        hosting for my friends, experiments, side projects, and fun little web tools. You can even
+                        request a free custom egg for your server if it doesn't require much time to setup and if I have
+                        time.
+                    </p>
+                    <p class="principles-footer">Always free for me &amp; friends</p>
+                </article>
+                <article class="principles-box box" id="principle-2">
+                    <h4 class="principles-header-text">PRINCIPLE #2</h4>
+                    <h3 class="principles-header-title">Fair Share Hosting</h3>
+                    <p class="principles-text">
+                        If outsourcing dedicated freezer resources, just keep it fair.
+                        At least pay for the service and the electricity so I can keep my refrigerator running for
+                        everyone. It won't be much per month but it will keep the freezer cold.
+                    </p>
+                    <p class="principles-footer">Always keep the refrigerator online</p>
+                </article>
+                <article class="principles-box box" id="principle-3">
+                    <h4 class="principles-header-text">PRINCIPLE #3</h4>
+                    <h3 class="principles-header-title">Hosted with Love</h3>
+                    <p class="principles-text">
+                        I do this for the love of the game, for the convenience, and will never
+                        save any logs about you or anyone. I don't collect any personal information about you, your
+                        friends, your projects, or your servers.
+                    </p>
+                    <p class="principles-footer">Always hosting with love</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 02 // FREEZERS -->
+        <section id="freezers" class="overview-section freezers-section" aria-labelledby="freezers-title">
+            <div class="freezers-header">
+                <div class="freezers-header-text">
+                    <h4 class="section-header-text">02 // Live Dedicated Instances</h4>
+                    <h2 id="freezers-title" class="section-header-title">Game Freezers in the Freezer</h2>
+                    <p class="section-text">Self-hosted game freezers running on self-owned hardware and managed by me.</p>
+                </div>
+                <div class="freezers-header-button">
+                    <button type="button" id="btn-view-freezers" class="btn btn-gray" aria-expanded="false"
+                        title="Toggle all available freezers">
+                        <span class="icon" data-icon="game" aria-hidden="true"></span>
+                        <span class="btn-text">View All Freezers</span>
+                    </button>
+                </div>
+            </div>
+            <div id="freezers-boxes" class="freezers-boxes boxes" aria-live="polite"></div>
+        </section>
+
+        <!-- 03 // COMMUNITY -->
+        <section id="community" class="overview-section community-section" aria-labelledby="community-title">
+            <h4 class="section-header-text">03 // The Community</h4>
+            <h2 id="community-title" class="section-header-title">The Chill Crew</h2>
+            <p class="section-text">The trusted friends and co-hosting Freezers.</p>
+            <div class="crew-boxes boxes">
+                <div class="crew-box box" id="crew-refrigerator">
+                    <img src="static/images/pfp-fridge.png" alt="The Refrigerator avatar" class="crew-image"
+                        width="96" height="96" loading="lazy" decoding="async">
+                    <h3 class="crew-header-title">The Refrigerator (Me)</h3>
+                    <h4 class="crew-header-text">Cryogenic Evaporator Officer</h4>
+                    <p class="crew-footer">"Keeping the freezers cold"</p>
+                </div>
+                <div class="crew-box box" id="crew-bata">
+                    <img src="static/images/pfp-bata.png" alt="BataTheBear avatar" class="crew-image"
+                        width="96" height="96" loading="lazy" decoding="async">
+                    <h3 class="crew-header-title">BataTheBear</h3>
+                    <h4 class="crew-header-text">Cold Thermal Officer</h4>
+                    <p class="crew-footer">"Serves your freezer cool"</p>
+                </div>
+                <div class="crew-box box" id="crew-dingus">
+                    <img src="static/images/pfp-dingus.png" alt="Dingus avatar" class="crew-image"
+                        width="96" height="96" loading="lazy" decoding="async">
+                    <h3 class="crew-header-title">Dingus</h3>
+                    <h4 class="crew-header-text">Chilled Security Officer</h4>
+                    <p class="crew-footer">"Turning coffee into ice coffee"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 // HOSTING -->
+        <section id="hosting" class="overview-section hosting-section" aria-labelledby="hosting-title">
+            <h4 class="section-header-text">04 // Homelab Hosting &amp; Infrastructure</h4>
+            <h2 id="hosting-title" class="section-header-title">Hosting &amp; Management</h2>
+            <p class="section-text">
+                Dedicated power, Docker containment, and personal control without the unnecessary price gouge.
+            </p>
+
+            <div class="hosting-main-card">
+                <div class="hosting-info">
+                    <div>
+                        <div class="hosting-badge">
+                            <span class="icon" data-icon="server-management" aria-hidden="true"></span>
+                            <span>SERVER MANAGEMENT</span>
+                        </div>
+                        <h2 class="hosting-title">Manage your own server</h2>
+                        <p class="hosting-desc">
+                            Every server comes with access to <a href="https://pelican.dev" target="_blank"
+                                rel="noopener noreferrer">Pelican Server Manager</a>. You get your own panel where you
+                            can manage your server without needing to contact me every time you want to make a change.
+                        </p>
+                    </div>
+                    <div class="hosting-actions">
+                        <a href="https://pelican.dev" target="_blank" rel="noopener noreferrer" id="btn-panel-examples"
+                            class="btn btn-blue" title="View Pelican Panel documentation and screenshots">
+                            <span class="icon" data-icon="pic" aria-hidden="true"></span>
+                            <span>View Panel Examples</span>
+                        </a>
+                        <a href="https://panel.isyourrefrigerator.online" target="_blank" rel="noopener noreferrer"
+                            id="btn-open-panel" class="btn btn-outline" title="Access live Pelican Management Panel">
+                            <span class="icon" data-icon="open-link" aria-hidden="true"></span>
+                            <span>Open Pelican Panel &nearr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hosting-tier-card">
+                    <div>
+                        <div class="tier-header">Starter Tier <span class="tier-ram">4 GB</span></div>
+                        <div class="tier-price-row">
+                            <span class="tier-price">Free</span>
+                            <span class="tier-sub">For Friends</span>
+                        </div>
+                        <div class="tier-divider"></div>
+                        <ul class="tier-features">
+                            <li><span class="icon" data-icon="cpu-core" aria-hidden="true"></span>2 Threads CPU</li>
+                            <li><span class="icon" data-icon="ram-layers" aria-hidden="true"></span>4 GB High-Speed RAM</li>
+                            <li><span class="icon" data-icon="panel-backups" aria-hidden="true"></span>Pelican Panel + Backups</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" id="btn-choose-tier" class="btn btn-blue btn-choose-tier"
+                        title="Jump to contact details for 4GB Starter Tier">Choose 4 GB</a>
+                </div>
+            </div>
+
+            <div class="hosting-subcards">
+                <div class="referral-card">
+                    <div class="referral-icon-wrap" aria-hidden="true">
+                        <span class="icon" data-icon="user-plus"></span>
+                    </div>
+                    <div class="referral-text-content">
+                        <h4 class="referral-title">Referral?</h4>
+                        <p class="referral-text">If someone referred you, please mention who referred you in your
+                            message.</p>
+                    </div>
+                </div>
+
+                <div class="discord-card" id="contact">
+                    <div class="discord-left">
+                        <div class="discord-icon-wrap" aria-hidden="true">
+                            <span class="icon" data-icon="discord"></span>
+                        </div>
+                        <div class="discord-details">
+                            <span class="discord-label">DISCORD</span>
+                            <span class="discord-username">Trollmeneerr</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-blue btn-copy-discord" id="btn-copy-discord"
+                        data-copy="Trollmeneerr" title="Click to copy Discord username" aria-label="Copy Discord username Trollmeneerr">
+                        <span class="icon" data-icon="copy" aria-hidden="true"></span>
+                        <span class="btn-copy-text">Copy</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Site Footer (Pre-rendered for zero CLS) -->
+    <footer id="footer" class="site-footer">
+        <section class="footer-header">
+            <div class="footer-logo-slogan">
+                <a href="/" class="brand-link" aria-label="IsYourRefrigerator.online Home">
+                    <h1 class="brand-logo">
+                        IsYourRefrigerator<span class="text-ice-blue">.online</span>
+                    </h1>
+                </a>
+                <p class="text-gray">Your Freezers. Your Rules</p>
+            </div>
+            <a href="privacy.html" id="link-privacy" class="footer-privacy-link">
+                <span class="icon" data-icon="shield" aria-hidden="true"></span>
+                <span>Privacy &amp; Hosting</span>
+            </a>
+        </section>
+        <span class="underline"></span>
+        <section id="copyright" class="footer-copyright">
+            <p class="text-gray">&copy; <span class="current-year">2026</span> IsYourRefrigerator.online &mdash; Hosted with love &amp; electricity.</p>
+            <p class="text-gray">status <span id="status" class="status-indicator" role="status" aria-live="polite"></span></p>
+        </section>
+    </footer>
 </body>
+
 </html>
