@@ -83,11 +83,13 @@ section > h2 { margin-bottom: 24px; }
 .inset { border: 1px solid var(--line); border-radius: 8px; background: var(--inset); }
 .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; }
 
-/* Header: the mark stands on the same bottom line as the name */
+/* Header: the mark is as high as the whole name, and centred on its capitals */
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 63px; padding: 0 var(--gutter); border-bottom: 1px solid var(--raised); background: var(--surface); }
-.logo { font: 700 28px/1 var(--display); color: var(--text); text-decoration: none; white-space: nowrap; }
-/* The visible logo is as high as the capital letters: from the baseline to the top of the caps (0.825em in Spartan) */
-.logo img { display: inline-block; width: 0.89em; height: 0.89em; margin-right: 0.4em; vertical-align: -0.03em; }
+.logo { display: inline-flex; align-items: baseline; font: 700 28px/1 var(--display); color: var(--text); text-decoration: none; white-space: nowrap; }
+/* The visible logo is as high as the name from "f" to "g" (1.15em in Spartan); the image has about 4% empty space on each side.
+   It stands on the baseline, and top moves it down until its middle is the middle of the capitals (0.4125em above the baseline).
+   The negative margin keeps that same middle in the middle of the bar. */
+.logo img { position: relative; top: 0.21em; flex: none; width: 1.245em; height: 1.245em; margin: -0.195em 0.4em 0 0; }
 .logo span { color: var(--blue); }
 .header-buttons { display: flex; flex: none; gap: 12px; }
 
@@ -306,6 +308,7 @@ label.field { display: block; margin-bottom: 8px; color: var(--text); font-weigh
   .hosting-main, .prose .card { padding: 26px; }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
+  .header-buttons .back-button { display: inline-flex; }
   main { gap: 48px; padding-top: 48px; }
   .intro { gap: 28px; }
   .intro h1 { font-size: clamp(40px, 5.2vw, 56px); }
@@ -329,7 +332,7 @@ label.field { display: block; margin-bottom: 8px; color: var(--text); font-weigh
   .hosting-main, .prose .card { padding: 24px 20px; }
   /* Only the name is in the bar. The Dashboard button sits under it. */
   .site-header { display: block; height: auto; padding: 0; border: 0; background: none; }
-  .site-header .logo { display: block; text-align: center; padding: 14px var(--gutter); border-bottom: 1px solid var(--raised); background: var(--surface); font-size: clamp(19px, 6vw, 25px); }
+  .site-header .logo { display: flex; justify-content: center; padding: 14px var(--gutter); border-bottom: 1px solid var(--raised); background: var(--surface); font-size: clamp(19px, 6vw, 25px); }
   .header-buttons { display: block; padding: 12px var(--gutter) 0; }
   .home .header-buttons { display: none; }
   .dashboard-button { width: 100%; }
@@ -343,9 +346,15 @@ label.field { display: block; margin-bottom: 8px; color: var(--text); font-weigh
   #freezers { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   #btn-view-freezers { grid-area: auto; }
   .grid, .grid:not(.crew) { grid-template-columns: minmax(0, 1fr); }
-  .intro { gap: 28px; text-align: center; }
-  .intro > .phone-only { margin-top: -12px; }
-  .intro h1 { font-size: clamp(34px, 11.2vw, 40px); }
+  /* The whole intro fits on one phone screen (Pixel 8 in Brave, with its bars visible) */
+  main:has(> .intro) { padding-top: 20px; }
+  .intro { gap: 16px; text-align: center; }
+  .intro > .phone-only { margin-top: -4px; }
+  .intro h1 { font-size: clamp(32px, 10vw, 36px); }
+  .intro .lead { margin-top: 10px; }
+  .intro .prompt-window { margin: 14px 0; }
+  .intro .terminal-header { height: 34px; }
+  .intro .terminal-body { padding-block: 8px; }
   .intro .terminal-header, .intro .terminal-body { text-align: left; }
   /* One row of three that always fills the screen */
   .intro .btn-row { flex-wrap: nowrap; gap: 8px; }
